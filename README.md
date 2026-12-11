@@ -1,17 +1,33 @@
 ## How to Run Locally
 
 ### Prerequisites
-- Node.js (v18 or higher) and npm installed
+- Python 3.10 or higher (or Docker)
 
 ### Steps
-1. Clone the repository and open the project folder:
-   git clone <YOUR_NAVIGATOR_REPO_URL>
-   cd navigator
+1. Clone the repository and extract the project archive:
+   git clone <YOUR_CRICKET_ANALYST_REPO_URL>
+   cd cricket_analyst
+   unzip cricket_analyst.zip
+   cd cricket_analyst
 
-2. Install dependencies:
-   npm install
+2. Create and activate a virtual environment:
+   python -m venv venv
+   # On macOS/Linux:
+   source venv/bin/activate
+   # On Windows:
+   venv\Scripts\activate
 
-3. Start the local Vite development server:
-   npm run dev
+3. Install required Python packages:
+   pip install -r requirements.txt
 
-4. Open the local URL shown in the terminal (by default, http://localhost:5173) in your browser to explore the 2D map, isometric view, and pathfinding routes.
+4. Set up environment variables:
+   cp .env.example .env
+   # Add your LLM API key inside .env if testing the AI agent chat features
+
+5. Initialize sample match data and ingest it into the local database:
+   python scripts/make_synthetic.py
+   python scripts/ingest.py
+
+6. Start the backend API and web dashboard (refer to the included README.md for exact flags):
+   uvicorn api.main:app --reload
+   # Then open http://localhost:8000 in your browser (or open web/index.html if served separately)
