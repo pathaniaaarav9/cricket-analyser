@@ -5,7 +5,7 @@
 
 ### Steps
 1. Clone the repository and extract the project archive:
-   git clone <YOUR_CRICKET_ANALYST_REPO_URL>
+   git clone https://github.com/pathaniaaarav9/cricket-analyser
    cd cricket_analyst
    unzip cricket_analyst.zip
    cd cricket_analyst
